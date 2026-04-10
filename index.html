@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharnish Kumar K. | Motion Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        /* Base & Reset */
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: #eaeaea;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor for custom follower */
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #fff;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .reveal-text {
+            overflow: hidden; /* Crucial for GSAP text reveal */
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 6vw;
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #777;
+            margin-top: 1rem;
+        }
+
+        /* Content Sections */
+        section {
+            padding: 10rem 0;
+            min-height: 50vh;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            padding: 3rem;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            transition: background 0.4s ease;
+        }
+
+        .card:hover {
+            background: #1a1a1a;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-top: 0;
+            font-weight: 400;
+        }
+
+        .card p {
+            color: #888;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="container">
+        <header>
+            <div class="reveal-text"><h1 class="hero-title">Dharnish Kumar K.</h1></div>
+            <div class="reveal-text"><h1 class="hero-title">Creative Developer.</h1></div>
+            <div class="reveal-text"><h2 class="hero-subtitle">Engineering high-end digital experiences & photography.</h2></div>
+        </header>
+
+        <section class="work-section">
+            <div class="reveal-text"><h1 class="section-title">Background.</h1></div>
+            <div class="grid">
+                <div class="card scroll-card">
+                    <h3>Higher Studies</h3>
+                    <p>Currently advancing my technical expertise and exploring modern development workflows to build scalable web applications.</p>
+                </div>
+                <div class="card scroll-card">
+                    <h3>Industry Experience</h3>
+                    <p>Built a strong professional foundation during my tenure at KPR Sugar And Apparels Limited, focusing on efficiency and quality.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Custom Cursor Logic ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows exactly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline follows with a slight delay using GSAP
+            gsap.to(cursorOutline, {
+                x: posX,
+                y: posY,
+                duration: 0.15,
+                ease: "power2.out"
+            });
+        });
+
+        // --- Initial Load Animations (Hero Section) ---
+        const tl = gsap.timeline();
+
+        // Slide up and fade in the hero text
+        tl.from(".hero-title", {
+            y: 150,
+            duration: 1.2,
+            stagger: 0.2, // Delays each line slightly
+            ease: "power4.out",
+            delay: 0.2
+        })
+        .from(".hero-subtitle", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out"
+        }, "-=0.8"); // Overlap with previous animation
+
+        // --- Scroll Animations ---
+        
+        // Section Title Reveal
+        gsap.from(".section-title", {
+            scrollTrigger: {
+                trigger: ".work-section",
+                start: "top 80%", // Triggers when top of section hits 80% of viewport
+            },
+            y: 100,
+            duration: 1,
+            ease: "power4.out"
+        });
+
+        // Staggered Cards Reveal
+        gsap.from(".scroll-card", {
+            scrollTrigger: {
+                trigger: ".grid",
+                start: "top 75%",
+            },
+            y: 100,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.3, // Cards appear one after the other
+            ease: "power3.out"
+        });
+    </script>
+</body>
+</html>
